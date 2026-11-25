@@ -1,0 +1,10 @@
+fruits = ["apple", "banana", "cherry", "orange"]
+
+while True:
+    choice = input("Pick a fruit: ")
+
+    if choice in fruits:
+        print(f"You chose {choice}!")
+        break             
+    else:
+        print(f"Sorry, {choice} isn't on the list try again.")
