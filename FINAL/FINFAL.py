@@ -1,7 +1,12 @@
+#Trivia game by Daniel Rodriguez
+
+
 def categories(game_data):
     print("\n=== Choose a Category ===")
     for key, info in game_data.items():
         print(f"{key}. {info['name']}")
+
+#this is just the category section, just either choose one of the available ones or retype a number
 
     while True:
         choice = input("\nEnter the number of your choice: ").strip()
@@ -10,6 +15,9 @@ def categories(game_data):
             print(f"\nYou chose: {selected}!")
             return choice  
         print("Invalid choice. Please re-enter a correct number.")
+
+
+#SO first the categories are stored inside a dictionary which has a dictionary containing the questions inside of those and another dictionary which has the trivia data
 
 
 def questions():
@@ -96,6 +104,10 @@ def questions():
     return trivia_data 
 
 
+#This is what allows the game to happen and connects all the other stuff together to make the game work
+#the enumerate function turns the questions into numbers so that it will print out question 1 questions 2 etc
+#   https://youtu.be/u5V8j66lYcI - this is the link to the vid i had to watch to learn this
+
 def play_game(category_key, trivia_data):
     questions = trivia_data[category_key]["questions"]
     score = 0
@@ -123,7 +135,7 @@ def play_game(category_key, trivia_data):
             
     print(f"\nGame Over! You scored {score} out of {len(questions)}")
 
-
+#this is just the print it shoots out depending on wht was chosen
 
 if __name__ == "__main__":
     print("Welcome to Trivia Night!")
@@ -135,5 +147,6 @@ if __name__ == "__main__":
         play_game(chosen_category, game_data)
         
         if input("\nPlay again? (y/n): ").strip().lower() != "y":
-            print("Thanks for playing!")
-            break
+                   print("Thanks for playing!")
+                   break
+
