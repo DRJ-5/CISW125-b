@@ -1,4 +1,4 @@
-def categories():
+def categories(game_data):
     cats = {
         "1":"Animals",
         "2":"Geography",
@@ -65,7 +65,7 @@ def questions():
             ]
         }
     }
-    return questions
+    return trivia_data
 
 
 
@@ -98,5 +98,11 @@ def play_game(category_key, trivia_data):
             
     print(f"\nGame Over! You scored {score} out of {len(questions)}")
 
-    categories()
-    play_game()
+if __name__ == "__main__":
+    print("Welcome to Trivia Night!")
+    game_data = questions()
+
+    chosen_category = categories(game_data) 
+
+    play_game(chosen_category, game_data)
+
